@@ -1034,6 +1034,16 @@ function go(i){
   document.getElementById('brand').classList.toggle('ondark', s.classList.contains('dark'));
   document.querySelector('#prog i').style.width = ((cur+1)/slides.length*100) + '%';
   try{ history.replaceState(null, '', '#' + s.dataset.key); }catch(e){}
+  try{
+    const h = s.querySelector('h1,h2'); 
+    (window.dataLayer = window.dataLayer || []).push({
+      event: 'slide_view',
+      slide_number: cur + 1,
+      slide_total: slides.length,
+      slide_key: s.dataset.key,
+      slide_title: h ? h.textContent.replace(/\s+/g,' ').trim().slice(0,80) : s.dataset.key
+    });
+  }catch(e){}
 }
 function next(){ const s = slides[cur]; if(step < maxStep(s)){ step++; reveal(s, step); } else go(cur + 1); }
 function prev(){ go(cur - 1); }
